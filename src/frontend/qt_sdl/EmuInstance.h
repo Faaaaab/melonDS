@@ -81,6 +81,8 @@ enum
 bool isRightModKey(QKeyEvent* event);
 int getEventKeyVal(QKeyEvent* event);
 
+class QUdpSocket;
+
 class EmuInstance
 {
 public:
@@ -161,6 +163,8 @@ public:
 
     void touchScreen(int x, int y);
     void releaseScreen();
+    void setupUdpTouch();
+    void setupPadTouch();
 
     // mic start/stop control from core
     void micStart();
@@ -377,6 +381,12 @@ private:
 
     bool isTouching;
     melonDS::u16 touchX, touchY;
+    QUdpSocket* udpTouchSocket = nullptr;
+    int touchAxisX = -1, touchAxisY = -1;
+    bool padTouching = false;
+    bool touchAxesDebug = false;
+    int touchAxesDebugCounter = 0;
+    char touchAxesDebugLast[128] = {0};
 
     friend class EmuThread;
     friend class MainWindow;
